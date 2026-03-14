@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Physics Energy Presentation</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,Arial;
+}
+
+body{
+background:linear-gradient(135deg,#4facfe,#8e44ad);
+color:white;
+overflow:hidden;
+}
+
+/* SLIDES */
+
+.slide{
+display:none;
+height:100vh;
+width:100vw;
+padding:60px;
+transition:0.5s;
+}
+
+.slide.active{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+/* CARDS */
+
+.card{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+border-radius:20px;
+padding:30px;
+margin:20px;
+max-width:800px;
+box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+
+/* TEXT */
+
+h1{font-size:50px;}
+h2{font-size:38px;margin-bottom:15px;}
+p{font-size:20px;line-height:1.6;}
+ul{font-size:20px;text-align:left}
+
+/* BUTTONS */
+
+.controls{
+position:fixed;
+bottom:25px;
+width:100%;
+display:flex;
+justify-content:center;
+gap:20px;
+}
+
+button{
+padding:12px 28px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+background:#ff6b6b;
+color:white;
+transition:.2s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* MATCH GAME */
+
+.match-grid{
+display:grid;
+grid-template-columns:repeat(3,200px);
+gap:15px;
+margin-top:20px;
+}
+
+.match-card{
+background:white;
+color:black;
+padding:15px;
+border-radius:12px;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* SOLVE GAME */
+
+.problem-box{
+background:white;
+color:black;
+padding:25px;
+border-radius:15px;
+margin-top:20px;
+}
+
+input{
+padding:10px;
+font-size:18px;
+border-radius:8px;
+border:none;
+margin-top:10px;
+width:120px;
+}
+
+/* QUIZ */
+
+.quiz-option{
+background:white;
+color:black;
+padding:12px;
+border-radius:10px;
+margin:10px;
+cursor:pointer;
+width:300px;
+}
+
+.quiz-option:hover{
+background:#ddd;
+}
+
+.result{
+font-size:28px;
+margin-top:20px;
+font-weight:bold;
+}
+
+/* PROGRESS BAR */
+
+.progress{
+position:fixed;
+top:0;
+left:0;
+height:6px;
+background:#00ffd0;
+width:0%;
+transition:.3s;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- INTRO -->
+
+<div class="slide active">
+
+<h1>🔬 LET'S MAKE IT FUN WITH PHYSICS</h1>
+
+<div class="card">
+
+<p>
+Welcome to an interactive presentation about
+<b>Work, Kinetic Energy, and Potential Energy.</b>
+</p>
+
+<p>
+You will learn physics concepts and play games to test your knowledge!
+</p>
+
+</div>
+
+</div>
+
+<!-- WORK -->
+
+<div class="slide">
+
+<h2>Work</h2>
+
+<div class="card">
+
+<p>
+Work happens when a force moves an object across a distance.
+</p>
+
+W = Fd
+
+<ul>
+<li>W = Work (Joules)</li>
+<li>F = Force (Newtons)</li>
+<li>d = Distance (meters)</li>
+</ul>
+
+</div>
+
+</div>
+
+<!-- KE -->
+
+<div class="slide">
+
+<h2>Kinetic Energy</h2>
+
+<div class="card">
+
+<p>
+Kinetic energy is the energy of motion.
+Objects moving faster have more kinetic energy.
+</p>
+
+
+::contentReference[oaicite:1]{index=1}
+
+
+</div>
+
+</div>
+
+<!-- PE -->
+
+<div class="slide">
+
+<h2>Potential Energy</h2>
+
+<div class="card">
+
+<p>
+Potential energy is stored energy due to position or height.
+</p>
+
+
+::contentReference[oaicite:2]{index=2}
+
+
+</div>
+
+</div>
+
+<!-- ENERGY CHANGE -->
+
+<div class="slide">
+
+<h2>Energy Transformation</h2>
+
+<div class="card">
+
+<p>
+Energy can change forms.  
+For example, potential energy can become kinetic energy.
+</p>
+
+<ul>
+<li>Roller coaster going down a hill</li>
+<li>Water falling from a dam</li>
+<li>Ball dropping from height</li>
+</ul>
+
+</div>
+
+</div>
+
+<!-- MATCH GAME -->
+
+<div class="slide">
+
+<h2>🎮 Game 1: Match the Concept</h2>
+
+<p>Click the formula descriptions.</p>
+
+<div class="match-grid">
+
+<div class="match-card" onclick="match('work')">Force × Distance</div>
+<div class="match-card" onclick="match('ke')">Energy of Motion</div>
+<div class="match-card" onclick="match('pe')">Energy of Height</div>
+
+<div class="match-card">Work</div>
+<div class="match-card">Kinetic Energy</div>
+<div class="match-card">Potential Energy</div>
+
+</div>
+
+<div class="result" id="matchResult"></div>
+
+</div>
+
+<!-- SOLVE GAME -->
+
+<div class="slide">
+
+<h2>🧮 Game 2: Solve the Physics Problem</h2>
+
+<div class="problem-box">
+
+<p id="problemText"></p>
+
+<input id="answerBox">
+
+<br><br>
+
+<button onclick="checkAnswer()">Submit</button>
+<button onclick="newProblem()">New Problem</button>
+
+</div>
+
+<div class="result" id="solveResult"></div>
+
+</div>
+
+<!-- QUIZ -->
+
+<div class="slide">
+
+<h2>🧠 Physics Quiz</h2>
+
+<p>What is the formula for Kinetic Energy?</p>
+
+<div class="quiz-option" onclick="quiz(0)">KE = mv</div>
+<div class="quiz-option" onclick="quiz(1)">KE = ½mv²</div>
+<div class="quiz-option" onclick="quiz(0)">KE = mgh</div>
+
+<div class="result" id="quizResult"></div>
+
+</div>
+
+<!-- CONTROLS -->
+
+<div class="controls">
+
+<button onclick="prevSlide()">Previous</button>
+<button onclick="nextSlide()">Next</button>
+
+</div>
+
+<script>
+
+let slideIndex=0
+let slides=document.querySelectorAll(".slide")
+
+function showSlide(){
+
+slides.forEach(s=>s.classList.remove("active"))
+slides[slideIndex].classList.add("active")
+
+let progress=(slideIndex/(slides.length-1))*100
+document.getElementById("progress").style.width=progress+"%"
+
+}
+
+function nextSlide(){
+
+if(slideIndex<slides.length-1){
+slideIndex++
+showSlide()
+}
+
+}
+
+function prevSlide(){
+
+if(slideIndex>0){
+slideIndex--
+showSlide()
+}
+
+}
+
+/* MATCH GAME */
+
+let matches=0
+
+function match(){
+
+matches++
+document.getElementById("matchResult").innerHTML="Matches: "+matches
+
+}
+
+/* SOLVE GAME */
+
+let correctAnswer=0
+
+function newProblem(){
+
+let f=Math.floor(Math.random()*20)+5
+let d=Math.floor(Math.random()*5)+1
+
+correctAnswer=f*d
+
+document.getElementById("problemText").innerHTML=
+"A force of "+f+" N pushes an object "+d+" meters. What is the work?"
+
+}
+
+newProblem()
+
+function checkAnswer(){
+
+let user=document.getElementById("answerBox").value
+
+if(user==correctAnswer){
+
+document.getElementById("solveResult").innerHTML="Correct!"
+
+}else{
+
+document.getElementById("solveResult").innerHTML="Try Again!"
+
+}
+
+}
+
+/* QUIZ */
+
+function quiz(correct){
+
+if(correct){
+
+document.getElementById("quizResult").innerHTML="Correct!"
+
+}else{
+
+document.getElementById("quizResult").innerHTML="Wrong answer"
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
